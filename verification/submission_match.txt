@@ -1,0 +1,7 @@
+Every numerical entry of main Table 1 matches the release reference CSV at the displayed precision: PASS
+All 108 power estimates and exclusion counts in supplementary Table S13 match: PASS
+All 16 visit-specific PI targets in the four-scenario design match: PASS
+Supplementary 21-contrast and full-model coefficient CSVs match submission bundle byte for byte: PASS
+All six main simulation figure assets and supplementary count/diagnostic sources match the validated production project: PASS
+Baseline: local Revision/Manuscript_Overleaf.zip, fingerprint recorded in provenance/submission_baseline.json.
+Scope: agreement with this local revision bundle; not confirmation of the files received by the journal.

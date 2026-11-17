@@ -1,0 +1,11 @@
+RI typeI_summary.csv : all retained numerical values identical to final production CSV
+RI contrast_variance_summary.csv : all retained numerical values identical to final production CSV
+RI population_treatment_PI.csv : all retained numerical values identical to final production CSV
+RI population_temporal_PI.csv : all retained numerical values identical to final production CSV
+PO typeI_summary.csv : all retained numerical values identical to final production CSV
+PO contrast_variance_summary.csv : all retained numerical values identical to final production CSV
+PO population_treatment_PI.csv : all retained numerical values identical to final production CSV
+PO population_temporal_PI.csv : all retained numerical values identical to final production CSV
+Power power_summary.csv : byte-identical to final production CSV
+Power paired_power_differences.csv : byte-identical to final production CSV
+Power population_treatment_PI.csv : byte-identical to final production CSV

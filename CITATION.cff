@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this code."
+title: "Longitudinal Probabilistic Index Models: Small-Sample Inference and Tests for Interaction — revision code"
+type: software
+authors:
+  - family-names: Jaspers
+    given-names: Stijn
+  - family-names: Verbeeck
+    given-names: Johan
+  - family-names: Thas
+    given-names: Olivier
+repository-code: "https://github.com/UHasselt-DSI/LSPIM"

@@ -1,0 +1,49 @@
+file,purpose
+.gitignore,Prevents generated output and local R workspace files from being committed.
+CITATION.cff,Machine-readable authorship and citation metadata for the code.
+FILE_PURPOSES.csv,Inventory documenting why every distributed file is retained.
+LSPIM_revision.Rproj,Opens the standalone working project in RStudio.
+R/LSPIM_revision_typeI.R,"Unchanged production estimation, covariance, null-generator and test engine."
+R/consolidate_power_results.R,Combines the two exact power configurations after a full rerun.
+R/plot_results.R,Creates plots locally from compact summaries without article files.
+R/power_study.R,"Unchanged production power generator, tests and paired/marginal summaries."
+R/shoulder_analysis.R,Runs the shoulder workflow and exports the numeric Table 1 panels.
+R/shoulder_final_fit.R,Fits and validates the final six-visit PGEE/FW shoulder model.
+R/shoulder_inference.R,Reproduces the final six-visit and 21-contrast single-step numerical calculations.
+R/verify_release.R,"Validates data, designs, source hashes, reference counts and fresh shoulder outputs."
+README.md,"Installation, reproduction, simulation settings, scope and upload instructions."
+config/PO.R,Human-readable version of the exact simulation configuration; not a second execution script.
+config/PO.rds,Exact archived simulation configuration used at run time.
+config/RI.R,Human-readable version of the exact simulation configuration; not a second execution script.
+config/RI.rds,Exact archived simulation configuration used at run time.
+config/power_crossing.R,Human-readable version of the exact simulation configuration; not a second execution script.
+config/power_crossing.rds,Exact archived simulation configuration used at run time.
+config/power_noncrossing.R,Human-readable version of the exact simulation configuration; not a second execution script.
+config/power_noncrossing.rds,Exact archived simulation configuration used at run time.
+data/SOURCE.txt,Attribution and package citation for the public shoulder dataset.
+data/shoulder_raw.csv,Public input data; verified against nparLD::shoulder.
+provenance/PO_archived_package_versions.csv,Archived or validation package versions; honest software provenance rather than an invented lockfile.
+provenance/RI_archived_package_versions.csv,Archived or validation package versions; honest software provenance rather than an invented lockfile.
+provenance/current_package_versions.csv,Archived or validation package versions; honest software provenance rather than an invented lockfile.
+provenance/release_manifest.csv,SHA-256 integrity hashes for the other distributed files.
+provenance/statistical_source_md5.csv,Identifies the exact unchanged production engine versions.
+provenance/submission_baseline.json,Fingerprints the local submission bundle checked; contains no article text.
+reference/power/paired_power_differences.csv,Within-dataset method-pair power differences and Monte Carlo uncertainty.
+reference/power/population_treatment_PI.csv,Exact visit-specific targets for the four power scenarios.
+reference/power/power_summary.csv,"All four-scenario power estimates, intervals and numerical diagnostic counts."
+reference/shoulder/Table_1.csv,Final numeric manuscript Table 1 for comparison with a fresh fit.
+reference/shoulder/combined_contrasts.csv,Final 21 constancy-contrast estimates and adjusted p-values.
+reference/shoulder/model_coefficients.csv,Final full-model coefficients and unadjusted tests used in the supplement.
+reference/shoulder/visit_effects.csv,"Final six-visit estimates, SEs, simultaneous intervals and single-step p-values."
+reference/typeI_PO/contrast_variance_summary.csv,"Bias, matched variance ratios and valid counts for all reported contrasts."
+reference/typeI_PO/population_temporal_PI.csv,Population PI targets for checking the corresponding generator/null design.
+reference/typeI_PO/population_treatment_PI.csv,Population PI targets for checking the corresponding generator/null design.
+reference/typeI_PO/typeI_summary.csv,"Reported-method rejection, failure and uncertainty values for simulation plots and count checks."
+reference/typeI_RI/contrast_variance_summary.csv,"Bias, matched variance ratios and valid counts for all reported contrasts."
+reference/typeI_RI/population_temporal_PI.csv,Population PI targets for checking the corresponding generator/null design.
+reference/typeI_RI/population_treatment_PI.csv,Population PI targets for checking the corresponding generator/null design.
+reference/typeI_RI/typeI_summary.csv,"Reported-method rejection, failure and uncertainty values for simulation plots and count checks."
+run.R,"Single entry point for setup, checking, analysis, plots and full simulations."
+verification/reference_match.txt,Documents agreement of retained simulation rows with final production summaries.
+verification/release_checks.txt,Result of reference validation and the fresh data-analysis comparison.
+verification/submission_match.txt,Documents comparison to the fingerprinted local submission bundle and its limits.

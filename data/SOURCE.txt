@@ -1,0 +1,20 @@
+To cite package ‘nparLD’ in publications use:
+
+  Noguchi K, Gel YR, Konietschke F, Brunner E (2012). “nparLD: An R
+  Software Package for the Nonparametric Analysis of Longitudinal Data
+  in Factorial Experiments.” _Journal of Statistical Software_,
+  *50*(12), 1-23. doi:10.18637/jss.v050.i12
+  <https://doi.org/10.18637/jss.v050.i12>.
+
+A BibTeX entry for LaTeX users is
+
+  @Article{,
+    title = {nparLD: An R Software Package for the Nonparametric Analysis of Longitudinal Data in Factorial Experiments},
+    author = {Kimihiro Noguchi and Yulia R. Gel and Frank Konietschke and Edgar Brunner},
+    journal = {Journal of Statistical Software},
+    year = {2012},
+    volume = {50},
+    number = {12},
+    pages = {1--23},
+    doi = {10.18637/jss.v050.i12},
+  }
