@@ -2,7 +2,7 @@
 
 Code for **Longitudinal Probabilistic Index Models: Small-Sample Inference and Tests for Interaction**, by Stijn Jaspers, Johan Verbeeck and Olivier Thas.
 
-This standalone R project contains the final simulation and data-analysis code, exact configurations, public shoulder data and compact numerical reference results. 
+This standalone R project contains the final simulation and data-analysis code, exact configurations, public shoulder data and compact numerical reference results. It contains **no manuscript text, LaTeX documents, article PDFs or pre-generated publication figures**. New results and plots are written locally to `output/`, which is excluded from Git.
 
 ## Run
 
@@ -45,6 +45,8 @@ Rscript run.R power all 10000 7
 ```
 
 The final two arguments are datasets per sample size and worker count. New simulation records and checkpoints go to `output/simulations/`, preserving `reference/`. The `all` power command combines the two configured jobs under `output/simulations/power/combined/`. Full runs are computationally substantial. Changing package versions, statistical sources or configurations can prevent checkpoint resumption; incompatible runs are not silently mixed.
+
+To run the additional finite-sample LSPIM global Wald test for all four profiles, use `Rscript run.R power_wald all 10000 7`. It reuses the saved designs, replicate seeds, PGEE fit and Ford–Westgate covariance, and uses an `F(3, N-1)` reference at nominal 5%. Its results and checkpoints are written to `output/simulations/power_wald/`. The compact summary is in `reference/power/global_wald_summary.csv`. The rejection rates use the nominal cutoff and are conditional on a computable test.
 
 Power uses valid tests, with exclusion counts supplied. The original numerical integration and near-threshold refinement rules are retained in `R/power_study.R`. Raw simulation records and large integration-warning logs are not distributed here.
 

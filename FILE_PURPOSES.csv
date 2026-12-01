@@ -26,8 +26,9 @@ provenance/PO_archived_package_versions.csv,Archived or validation package versi
 provenance/RI_archived_package_versions.csv,Archived or validation package versions; honest software provenance rather than an invented lockfile.
 provenance/current_package_versions.csv,Archived or validation package versions; honest software provenance rather than an invented lockfile.
 provenance/release_manifest.csv,SHA-256 integrity hashes for the other distributed files.
-provenance/statistical_source_md5.csv,Identifies the exact unchanged production engine versions.
+provenance/statistical_source_md5.csv,Identifies the exact statistical source versions.
 provenance/submission_baseline.json,Fingerprints the local submission bundle checked; contains no article text.
+reference/power/global_wald_summary.csv,Additional finite-sample LSPIM global Wald rejection rates and diagnostics for the four power profiles.
 reference/power/paired_power_differences.csv,Within-dataset method-pair power differences and Monte Carlo uncertainty.
 reference/power/population_treatment_PI.csv,Exact visit-specific targets for the four power scenarios.
 reference/power/power_summary.csv,"All four-scenario power estimates, intervals and numerical diagnostic counts."
