@@ -18,7 +18,9 @@ power_generate <- function(N, pattern, run, cfg) {
   list(Y=Y,group=group)
 }
 
-power_replicate <- function(N,pattern,run,cfg,validate=FALSE) {
+power_procedures <- c('Single_step','Tukey','Combined')
+
+power_replicate <- function(N,pattern,run,cfg,validate=FALSE,procedures=power_procedures) {
   dat <- power_generate(N,pattern,run,cfg)
   pair <- revision_pairs(dat$Y,dat$group)
   warnings <- character()
@@ -28,7 +30,7 @@ power_replicate <- function(N,pattern,run,cfg,validate=FALSE) {
     list(b=f$beta,V=f$V_raw)
   },warning=function(w){warnings<<-c(warnings,conditionMessage(w));invokeRestart('muffleWarning')}),
   error=function(e) list(error=conditionMessage(e)))
-  contrasts <- revision_contrasts(4)$treatment[c('Single_step','Tukey','Combined')]
+  contrasts <- revision_contrasts(4)$treatment[procedures]
   do.call(rbind,lapply(names(contrasts),function(procedure) {
     seed <- as.integer(1000000L+cfg$seed+run)
     result <- revision_test(model,contrasts[[procedure]],procedure,'Finite',N,cfg,seed)
@@ -46,8 +48,8 @@ power_replicate <- function(N,pattern,run,cfg,validate=FALSE) {
   }))
 }
 
-power_job <- function(job,cfg) {
-  do.call(rbind,lapply(job$runs,function(r) power_replicate(job$N,job$pattern,r,cfg)))
+power_job <- function(job,cfg,procedures) {
+  do.call(rbind,lapply(job$runs,function(r) power_replicate(job$N,job$pattern,r,cfg,procedures=procedures)))
 }
 
 power_config <- function(iterations=1000L,workers=7L) {
@@ -73,7 +75,9 @@ power_summary <- function(runs) {
 }
 
 power_paired <- function(runs) {
-  comparisons <- combn(c('Single_step','Tukey','Combined'),2,simplify=FALSE)
+  procedures <- intersect(c(power_procedures,'Global'),unique(runs$procedure))
+  if(length(procedures)<2L) return(NULL)
+  comparisons <- combn(procedures,2,simplify=FALSE)
   groups <- split(runs,interaction(runs$pattern,runs$N,drop=TRUE))
   do.call(rbind,lapply(groups,function(x) do.call(rbind,lapply(comparisons,function(cmp) {
     a <- subset(x,procedure==cmp[1]); b <- subset(x,procedure==cmp[2])
@@ -90,12 +94,12 @@ power_paired <- function(runs) {
 power_outputs <- function(runs,cfg,outdir) {
   summary <- power_summary(runs);paired <- power_paired(runs)
   write.csv(summary,file.path(outdir,'power_summary.csv'),row.names=FALSE)
-  write.csv(paired,file.path(outdir,'paired_power_differences.csv'),row.names=FALSE)
+  if(!is.null(paired)) write.csv(paired,file.path(outdir,'paired_power_differences.csv'),row.names=FALSE)
   write.csv(subset(runs,status=='failed'),file.path(outdir,'failed_tests.csv'),row.names=FALSE)
   write.csv(subset(runs,status=='warning'),file.path(outdir,'integration_warnings.csv'),row.names=FALSE)
   saveRDS(list(config=cfg,runs=runs,summary=summary,paired=paired),file.path(outdir,'power_results.rds'))
-  labels <- c(Single_step='Visit versus average',Tukey='Pairwise (Tukey-type)',Combined='Combined')
-  summary$method <- factor(labels[summary$procedure],levels=unname(labels))
+  labels <- c(Single_step='Visit versus average',Tukey='Pairwise (Tukey-type)',Combined='Combined',Global='Global Wald')
+  summary$method <- factor(labels[summary$procedure],levels=unname(labels[names(labels)%in%summary$procedure]))
   p <- ggplot2::ggplot(summary,ggplot2::aes(N,power,colour=method,shape=method,linetype=method))+
     ggplot2::geom_errorbar(ggplot2::aes(ymin=lower,ymax=upper),width=.5,alpha=.5)+
     ggplot2::geom_line()+ggplot2::geom_point(size=2)+ggplot2::facet_wrap(~pattern,nrow=1)+
@@ -110,12 +114,12 @@ power_outputs <- function(runs,cfg,outdir) {
   invisible(list(summary=summary,paired=paired))
 }
 
-run_power_study <- function(cfg=power_config(),outdir='results/power_RI') {
+run_power_study <- function(cfg=power_config(),outdir='results/power_RI',procedures=power_procedures) {
   stopifnot(length(cfg$iterations)==1,cfg$iterations>0,cfg$workers>=1,
     all(cfg$sample_sizes %% 2 == 0),cfg$n_visits==4,
     all(vapply(cfg$patterns,length,integer(1))==4))
   dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
-  signature <- list(config=cfg[setdiff(names(cfg),c('workers','batch_size'))],
+  signature <- list(procedures=procedures,config=cfg[setdiff(names(cfg),c('workers','batch_size'))],
     engine=unname(tools::md5sum('R/LSPIM_revision_typeI.R')),
     study=unname(tools::md5sum('R/power_study.R')),
     versions=vapply(c('geessbin','mvtnorm','dplyr'),function(x)as.character(packageVersion(x)),character(1)))
@@ -147,12 +151,12 @@ run_power_study <- function(cfg=power_config(),outdir='results/power_RI') {
       message('Resumed ',pattern,' N=',N);next
     }
     # Reference implementation agreement, one dataset per configuration.
-    validation <- power_replicate(N,pattern,1L,cfg,validate=TRUE)
+    validation <- power_replicate(N,pattern,1L,cfg,validate=TRUE,procedures=procedures)
     if(any(validation$status=='failed')) stop('Reference validation fit/test failed: ',pattern,' N=',N)
     jobs <- lapply(split(seq_len(cfg$iterations),ceiling(seq_len(cfg$iterations)/cfg$batch_size)),
       function(r) list(N=N,pattern=pattern,runs=r))
     started <- proc.time()[[3]]
-    result <- if(is.null(cl)) lapply(jobs,power_job,cfg=cfg) else parallel::parLapplyLB(cl,jobs,power_job,cfg=cfg)
+    result <- if(is.null(cl)) lapply(jobs,power_job,cfg=cfg,procedures=procedures) else parallel::parLapplyLB(cl,jobs,power_job,cfg=cfg,procedures=procedures)
     x <- do.call(rbind,result)
     saveRDS(list(signature=signature,runs=x),paste0(checkpoint,'.tmp'))
     if(!file.rename(paste0(checkpoint,'.tmp'),checkpoint)) stop('Cannot save checkpoint: ',checkpoint)
@@ -161,7 +165,7 @@ run_power_study <- function(cfg=power_config(),outdir='results/power_RI') {
     message('Completed ',pattern,' N=',N,': ',round(proc.time()[[3]]-started,1),' seconds')
   }
   runs <- do.call(rbind,chunks)
-  stopifnot(nrow(runs)==length(cfg$patterns)*length(cfg$sample_sizes)*cfg$iterations*3,
+  stopifnot(nrow(runs)==length(cfg$patterns)*length(cfg$sample_sizes)*cfg$iterations*length(procedures),
     !anyDuplicated(runs[c('pattern','N','run','procedure')]))
   power_outputs(runs,cfg,outdir)
   writeLines(capture.output(sessionInfo()),file.path(outdir,'sessionInfo.txt'))

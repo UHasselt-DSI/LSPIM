@@ -36,6 +36,14 @@ verify_release <- function(check_output=FALSE) {
   stopifnot(all(vapply(names(patterns),function(n)
     max(abs(truth$PI[truth$pattern==n]-plogis(patterns[[n]])))<1e-14,logical(1))))
   report <- c(report,'Four power scenarios, target PIs and 360,000 attempted datasets: PASS')
+  wald <- read.csv('reference/power/global_wald_summary.csv')
+  stopifnot(nrow(wald)==36L,all(wald$procedure=='Global'),
+    !anyDuplicated(wald[c('pattern','N')]),
+    setequal(wald$pattern,names(patterns)),setequal(wald$N,sizes),
+    all(wald$attempted==10000L),all(wald$valid+wald$failed==wald$attempted),
+    all(wald$power>=0 & wald$power<=1),
+    max(abs(wald$power-wald$rejected/wald$valid))<1e-14)
+  report <- c(report,'Finite-sample LSPIM global Wald power summary, 360,000 attempted tests: PASS')
   raw <- read.csv('data/shoulder_raw.csv')
   e <- new.env();utils::data('shoulder',package='nparLD',envir=e)
   stopifnot(identical(lapply(raw,as.character),lapply(as.data.frame(e$shoulder),as.character)),
@@ -51,7 +59,7 @@ verify_release <- function(check_output=FALSE) {
   report <- c(report,'Public shoulder data and final separate single-step families: PASS')
   hashes <- read.csv('provenance/statistical_source_md5.csv',stringsAsFactors=FALSE)
   stopifnot(identical(unname(tools::md5sum(hashes$file)),hashes$md5))
-  report <- c(report,'Unchanged production statistical engines: PASS')
+  report <- c(report,'Statistical source fingerprints: PASS')
   if(check_output) {
     for(name in c('Table_1.csv','visit_effects.csv','combined_contrasts.csv','model_coefficients.csv')) {
       ref <- read.csv(file.path('reference/shoulder',name))
