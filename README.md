@@ -2,7 +2,7 @@
 
 Code for **Longitudinal Probabilistic Index Models: Small-Sample Inference and Tests for Interaction**, by Stijn Jaspers, Johan Verbeeck and Olivier Thas.
 
-This standalone R project contains the final simulation and data-analysis code, exact configurations, public shoulder data and compact numerical reference results. It contains **no manuscript text, LaTeX documents, article PDFs or pre-generated publication figures**. New results and plots are written locally to `output/`, which is excluded from Git.
+This standalone R project contains the final simulation and data-analysis code, exact configurations, public shoulder data and compact numerical reference results. 
 
 ## Run
 
