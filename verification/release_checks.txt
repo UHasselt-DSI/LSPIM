@@ -1,6 +1,6 @@
 RI exact final design, reported methods and reference summaries: PASS
 PO exact final design, reported methods and reference summaries: PASS
 Four power scenarios, target PIs and 360,000 attempted datasets: PASS
+Finite-sample LSPIM global Wald power summary, 360,000 attempted tests: PASS
 Public shoulder data and final separate single-step families: PASS
-Unchanged production statistical engines: PASS
-Fresh shoulder outputs agree with reference values and reported Table 1 precision: PASS
+Statistical source fingerprints: PASS
