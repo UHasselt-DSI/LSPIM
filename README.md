@@ -75,8 +75,3 @@ The consistency check used the local `Manuscript_Overleaf.zip` identified in `pr
 
 Historical and validation package versions are recorded in `provenance/`. No historical dependency lockfile was available; `setup` installs missing packages rather than claiming an exact historical software environment. `verify` checks compact summaries and data, not omitted individual simulation records.
 
-## Upload
-
-Upload this folder's contents into a dedicated `final_revision/` directory in `UHasselt-DSI/LSPIM`, retaining the structure. Commit the files themselves rather than only the ZIP. Do not add a locally generated `output/` directory. Nothing has been published automatically.
-
-After upload, download or clone the repository, enter `final_revision/`, then run `Rscript run.R check` and `Rscript run.R verify`. The prepared ZIP contains the same compact source/reference release as this folder.
