@@ -50,8 +50,6 @@ To run the additional finite-sample LSPIM global Wald test for all four profiles
 
 Power uses valid tests, with exclusion counts supplied. The original numerical integration and near-threshold refinement rules are retained in `R/power_study.R`. Raw simulation records and large integration-warning logs are not distributed here.
 
-The unchanged historical null engine retains benchmark/validation routines, including nparLD calculations. Those benchmark results were not reported in the revised paper and have been excluded from the release's reference summaries and plotting workflow. They may still be present among raw outputs of a new null simulation. Lachin's reported benchmark is retained.
-
 ## Shoulder analysis
 
 `data/shoulder_raw.csv` is the public `nparLD::shoulder` dataset; attribution is in `data/SOURCE.txt`. The code verifies this copy against the installed package data. All 41 patients (19 control, 22 suction) contribute six assessments. Pain scores are reversed for fitting so PI > 0.50 favours suction. The analysis is marginal, without baseline covariate adjustment.
